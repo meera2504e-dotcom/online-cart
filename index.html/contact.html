@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Elegance - Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Roboto', sans-serif;background:#fdf6f0;color:#333;}
+    a{text-decoration:none;color:inherit;}
+    header{background:linear-gradient(90deg,#bfa16f,#e5c07b);padding:20px;text-align:center;color:#fff;position:sticky;top:0;z-index:100;}
+    header h1{font-family:'Playfair Display', serif;font-size:2.2em;margin-bottom:5px;}
+    nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+    nav a{font-weight:bold;transition:0.3s;font-size:1em;}
+    nav a:hover{color:#fff;opacity:0.8;}
+    section{padding:30px;max-width:600px;margin:20px auto;background:#fff;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+    h2{text-align:center;margin-bottom:20px;}
+    input, textarea{width:100%;padding:10px;margin:10px 0;border-radius:5px;border:1px solid #ccc;font-size:1em;}
+    button{background:#bfa16f;color:#fff;border:none;padding:10px 20px;cursor:pointer;border-radius:5px;transition:0.3s;font-size:1em;}
+    button:hover{opacity:0.9;}
+    footer{background:#bfa16f;color:#fff;text-align:center;padding:20px;margin-top:20px;font-size:0.9em;}
+    footer a{color:#fff;font-weight:bold;}
+    @media (max-width:480px){
+        header h1{font-size:1.6em;}
+        input, textarea, button{font-size:0.9em;padding:8px;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Golden Elegance</h1>
+    <nav>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section>
+    <h2>Contact Us</h2>
+    <p style="text-align:center;">Reach us directly via WhatsApp or fill the form below:</p>
+    <form id="contactForm">
+        <input type="text" id="contactName" placeholder="Your Name" required>
+        <input type="tel" id="contactPhone" placeholder="WhatsApp Number" required>
+        <textarea id="contactMessage" placeholder="Your Message" required></textarea>
+        <button type="submit">Send via WhatsApp</button>
+    </form>
+</section>
+
+<footer>
+    <p>Contact us via WhatsApp: <a href="https://wa.me/03172398120" target="_blank">Click Here</a></p>
+    <p>&copy; 2026 Golden Elegance</p>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let name = document.getElementById('contactName').value;
+    let phone = document.getElementById('contactPhone').value;
+    let message = document.getElementById('contactMessage').value;
+    let text = `Hello, I want to contact you:%0AName: ${name}%0APhone: ${phone}%0AMessage: ${message}`;
+    window.open(`https://wa.me/03172398120?text=${text}`, '_blank');
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Elegance - Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Roboto', sans-serif;background:#fdf6f0;color:#333;}
+    a{text-decoration:none;color:inherit;}
+    header{background:linear-gradient(90deg,#bfa16f,#e5c07b);padding:20px;text-align:center;color:#fff;position:sticky;top:0;z-index:100;}
+    header h1{font-family:'Playfair Display', serif;font-size:2.2em;margin-bottom:5px;}
+    nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+    nav a{font-weight:bold;transition:0.3s;font-size:1em;}
+    nav a:hover{color:#fff;opacity:0.8;}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;padding:30px;}
+    .card{background:#fff;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);overflow:hidden;transition:0.3s;}
+    .card:hover{transform:translateY(-5px);}
+    .card img{width:100%;height:200px;object-fit:cover;}
+    .card-content{padding:15px;}
+    .card-content h3{margin:0 0 10px;font-size:1.1em;}
+    .card-content p{margin:0 0 10px;font-weight:bold;font-size:1em;}
+    .card-content button{padding:8px 15px;border:none;background:#bfa16f;color:#fff;cursor:pointer;border-radius:5px;transition:0.3s;font-size:0.9em;}
+    .card-content button:hover{opacity:0.8;}
+    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:200;padding:10px;}
+    .modal-content{background:#fff;padding:20px;border-radius:10px;width:100%;max-width:400px;position:relative;}
+    .modal-content h3{margin-top:0;font-size:1.3em;}
+    .close{position:absolute;top:10px;right:15px;cursor:pointer;font-size:1.5em;}
+    .modal-content input, .modal-content textarea{width:100%;padding:10px;margin:10px 0;border-radius:5px;border:1px solid #ccc;font-size:1em;}
+    .modal-content button{background:#bfa16f;color:#fff;border:none;padding:10px 20px;cursor:pointer;border-radius:5px;transition:0.3s;font-size:1em;}
+    .modal-content button:hover{opacity:0.9;}
+    footer{background:#bfa16f;color:#fff;text-align:center;padding:20px;margin-top:20px;font-size:0.9em;}
+    footer a{color:#fff;font-weight:bold;}
+    @media (max-width:768px){
+        header h1{font-size:2em;}
+        .card img{height:180px;}
+        .card-content h3{font-size:1em;}
+        .card-content p{font-size:0.9em;}
+        .card-content button{font-size:0.85em;padding:7px 12px;}
+    }
+    @media (max-width:480px){
+        header h1{font-size:1.6em;}
+        .card img{height:150px;}
+        .card-content h3{font-size:0.95em;}
+        .card-content p{font-size:0.85em;}
+        .card-content button{font-size:0.8em;padding:6px 10px;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Golden Elegance</h1>
+    <nav>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="products">
+    <div class="card">
+        <img src="https://www.pakstyle.pk/cdn/shop/files/p18099-elegant-fashion-rings-for-girls.jpg?v=1759485174" alt="Diamond Ring">
+        <div class="card-content">
+            <h3>Diamond Ring</h3>
+            <p>$1200</p>
+            <button onclick="openOrderModal('Diamond Ring',1200)">Order Now</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://i.etsystatic.com/23456886/r/il/67680d/6989814383/il_1080xN.6989814383_r3fx.jpg" alt="Gold Necklace">
+        <div class="card-content">
+            <h3>Gold Necklace</h3>
+            <p>$900</p>
+            <button onclick="openOrderModal('Gold Necklace',900)">Order Now</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2024/5/421177562/QQ/CI/IN/209515403/0c642c25-4d8e-4e58-afb2-2cf0a4af87c3-500x500.jpg" alt="Bracelet">
+        <div class="card-content">
+            <h3>Elegant Bracelet</h3>
+            <p>$600</p>
+            <button onclick="openOrderModal('Elegant Bracelet',600)">Order Now</button>
+        </div>
+    </div>
+</section>
+
+<!-- Order Modal -->
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>Place Your Order</h3>
+        <form id="orderForm">
+            <input type="text" id="customerName" placeholder="Your Name" required>
+            <input type="tel" id="customerPhone" placeholder="WhatsApp Number" required>
+            <textarea id="customerAddress" placeholder="Delivery Address" required></textarea>
+            <input type="hidden" id="productName">
+            <input type="hidden" id="productPrice">
+            <button type="submit">Send Order via WhatsApp</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>Contact us via WhatsApp: <a href="https://wa.me/03172398120" target="_blank">Click Here</a></p>
+    <p>&copy; 2026 Golden Elegance</p>
+</footer>
+
+<script>
+function openOrderModal(name, price){
+    document.getElementById('productName').value = name;
+    document.getElementById('productPrice').value = price;
+    document.getElementById('orderModal').style.display = 'flex';
+}
+function closeModal(){ document.getElementById('orderModal').style.display = 'none'; }
+document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let name = document.getElementById('customerName').value;
+    let phone = document.getElementById('customerPhone').value;
+    let address = document.getElementById('customerAddress').value;
+    let product = document.getElementById('productName').value;
+    let price = document.getElementById('productPrice').value;
+    let message = `Hello, I want to order:%0AProduct: ${product}%0APrice: $${price}%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}`;
+    window.open(`https://wa.me/03172398120?text=${message}`, '_blank');
+});
+</script>
+
+</body>
+</html>
